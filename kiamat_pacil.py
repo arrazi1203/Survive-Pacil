@@ -254,6 +254,22 @@ PREFERENSI = {
     29: list(range(1, 13)),
 }
 
+RESPONS_PER_EVENT = {
+    "hari1": [
+        "Lumayan, bisa kenyang tanpa ngeluarin uang yang banyak"
+        "Damn enak bangett, tapi uangnya harus hemat nih sampai akhir bulan..."
+    ],
+    "k01": [
+        "Masih ada kantin dallas, jadi aman lah"
+        "Makan di luar kampus boleh juga, asal nggak tiap hari.",
+        "Bekal sederhana juga cukup. Yang penting kenyang!"
+    ],
+    "k02": [
+        "Katanya diskon, tapi saldonya jadi ngurang banyak yah..."
+        "Untung nggak tergoda promo. Dompet masih aman"
+    ]
+}
+
 ENDING = {
     "tumbang": ("PANDA TUMBANG", "Tugas bisa dikejar, tubuh perlu dijaga."),
     "kiamat": ("KIAMAT PACIL", "Saldo nol. Kalender masih jalan."),
@@ -751,7 +767,21 @@ if ADA_TK:
             if g.sudah_pilih:
                 return
             r = g.pilih(i)
-            self.dialog_hasil = [("Narator", r["hasil"]), ("Panda", f"Jadi aku pilih keputusan {g.daftar_opsi()[i]['label']}.")]
+    
+            kode_event = g.event["kode"]
+
+            daftar_respons = RESPONS_PER_EVENT.get(kode_event, [])
+
+            if i < len(daftar_respons):
+                kalimat_panda = daftar_respons[i]
+            else:
+                kalimat_panda = f"Jadi keputusan gue: {g.daftar_opsi()[i]['label']}."
+
+            self.dialog_hasil = [
+                ("Narator", r["hasil"]),
+                ("Panda", kalimat_panda)
+            ]
+            
             self.indeks_hasil = 0
             self.teks.bind("<Button-1>", self.dialog_hasil_berikutnya)
             self.teks.config(state="normal")
